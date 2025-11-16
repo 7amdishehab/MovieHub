@@ -103,26 +103,9 @@ VITE_TMDB_API_KEY=your_tmdb_api_key
 
 ---
 
-## 👥 Team
-
-| #   | Name                  |
-| --- | --------------------- |
-| 1   | Mohamed Samy Mohamed  |
-| 2   | Mohamed Ibrahim Ghazy |
-| 3   | Hamdy El-Sayed Ahmed  |
-| 4   | Mohamed Fouad Ghanem  |
-| 5   | Salma Refaat Ali      |
-| 6   | Rawan Mohamed Saad    |
-
----
-
 ## 📚 Resources
 
 - [TMDb API Docs](https://developer.themoviedb.org)
 - [React Docs](https://react.dev)
 - [Tailwind CSS](https://tailwindcss.com)
 - [Vite Docs](https://vitejs.dev)
-
----
-
-**Built with ❤️ by Team 2**
