@@ -1,39 +1,37 @@
-import { Routes, Route } from "react-router-dom";
-import Header from "./components/common/Header/Header";
-import Footer from "./components/common/Footer/Footer";
-import HomePage from "./pages/HomePage";
-import Spinner from "./components/common/Loading/Spinner";
-import { useContext } from "react";
-import MovieDetailsPage from "./pages/MovieDetailsPage";
-import SearchResultsPage from "./pages/SearchResultsPage";
-import WishlistPage from "./pages/WishlistPage";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import DetailsPage from "./pages/DetailsPage";
+import ListPage from "./pages/ListPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import TVShowsPage from "./pages/TVShowsPage";
-import TVShowDetailsPage from "./pages/TVShowDetailsPage";
-import { MoviesContext } from "./context/MovieContext";
+import SearchPage from "./pages/SearchPage";
+import WatchlistPage from "./pages/WatchlistPage";
 
-function App() {
-  const { loading } = useContext(MoviesContext);
+export default function App() {
+  const { pathname, search } = useLocation();
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <Spinner />
-      </div>
-    );
-  }
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname, search]);
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-black dark:text-white transition-colors flex flex-col">
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-red-fill focus:p-3 focus:text-white"
+      >
+        Skip to content
+      </a>
       <Header />
-      <main className="flex-1">
+      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6">
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/tv" element={<TVShowsPage />} />
-          <Route path="/search" element={<SearchResultsPage />} />
-          <Route path="/movie/:id" element={<MovieDetailsPage />} />
-          <Route path="/tv/:id" element={<TVShowDetailsPage />} />
-          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/" element={<ListPage key="movie" type="movie" />} />
+          <Route path="/tv" element={<ListPage key="tv" type="tv" />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/movie/:id" element={<DetailsPage type="movie" />} />
+          <Route path="/tv/:id" element={<DetailsPage type="tv" />} />
+          <Route path="/wishlist" element={<WatchlistPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
@@ -41,5 +39,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

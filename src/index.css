@@ -1,72 +1,83 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-html {
-  font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  scroll-behavior: smooth;
+/* A cinema front at night: a lit letterboard, black letters, one red. */
+@theme inline {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-board: "League Gothic", "Arial Narrow", sans-serif;
+  --color-wall: var(--wall);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-red: var(--red);
+  --color-red-fill: #c21f28;
+  --color-board: #f6f5ef;
+  --color-letter: #17181b;
+  --color-rail: #cfcdc2;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --wall: #e6e7ea;
+  --panel: #ffffff;
+  --ink: #17181b;
+  --soft: #51545d;
+  --rule: #c6c8ce;
+  --red: #b41a23;
+  color-scheme: light;
 }
 
-button {
-  cursor: pointer;
+.dark {
+  --wall: #1b1c20;
+  --panel: #26282e;
+  --ink: #f3f2ec;
+  --soft: #b0b2ba;
+  --rule: #3c3f47;
+  --red: #ff7a75;
+  color-scheme: dark;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+@layer base {
+  body {
+    @apply bg-wall font-sans text-ink antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #c21f28;
+    color: #fff;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+@utility board-text {
+  @apply font-board uppercase;
+  letter-spacing: 0.015em;
+  line-height: 0.95;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+@utility button {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] px-5 font-semibold transition-colors duration-150;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+@utility button-red {
+  @apply button bg-red-fill text-white hover:bg-[#a3161e];
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #1e293b;
+@utility button-plain {
+  @apply button border border-rule bg-panel text-ink hover:border-ink;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-*:focus:not(button):not(a):not(input):not(select):not(textarea) {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-header *:focus {
-  outline: none;
-}
-
-* {
-  transition-property: color, background-color, border-color,
-    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
-    backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

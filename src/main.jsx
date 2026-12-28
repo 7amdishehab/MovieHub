@@ -1,28 +1,22 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import "./index.css";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import WishlistProvider from "./context/WishListProvider";
-import MovieProvider from "./context/MovieProvider";
-import ThemeProvider from "./context/ThemeProvider";
-import TVShowsProvider from "./context/TVShowProvider";
-import ErrorBoundary from "./components/common/ErrorBoundary/ErrorBoundary";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/league-gothic/latin-400.css";
+import "@fontsource/league-gothic/latin-ext-400.css";
+import "./index.css";
+import App from "./App";
+import ErrorBoundary from "./components/ErrorBoundary";
+import WatchlistProvider from "./context/WatchlistProvider";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
     <ErrorBoundary>
-      <ThemeProvider>
-        <MovieProvider>
-          <TVShowsProvider>
-            <WishlistProvider>
-              <BrowserRouter>
-                <App />
-              </BrowserRouter>
-            </WishlistProvider>
-          </TVShowsProvider>
-        </MovieProvider>
-      </ThemeProvider>
+      <WatchlistProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </WatchlistProvider>
     </ErrorBoundary>
-  </React.StrictMode>
+  </StrictMode>
 );
